@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dipun Chakraborty — Quality Assurance Executive CV</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-view-mode">
+
+  <!-- Minimal Bar for View-Only Visitors (LinkedIn / Recruiters) -->
+  <div class="view-bar no-print" id="viewBar">
+    <span class="view-brand">Dipun Chakraborty — Executive QA Curriculum Vitae</span>
+    <div class="view-actions">
+      <button type="button" id="unlockEditBtn" class="btn btn-subtle-edit" title="Owner Edit (PIN required)" aria-label="Unlock Edit Mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 018 0v4" />
+        </svg>
+      </button>
+      <button type="button" id="viewPrintBtn" class="btn btn-primary">
+        🖨️ Download / Print A4 PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Full Editor Toolbar (Unlocked via PIN, Hidden on Print) -->
+  <div class="editor-toolbar no-print hidden" id="editorToolbar">
+    <div class="toolbar-group">
+      <button type="button" id="toggleEditBtn" class="btn btn-secondary" title="Toggle click-to-edit text">
+        ✏️ Edit: <span id="editStateLabel">ON</span>
+      </button>
+      <button type="button" id="togglePhoneBtn" class="btn btn-secondary" title="Hide or show phone number for public LinkedIn sharing">
+        📞 Phone: <span id="phoneStateLabel">Shown</span>
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="copyViewLinkBtn" class="btn btn-secondary" title="Copy public view-only link for LinkedIn">
+        🔗 Copy Link
+      </button>
+      <button type="button" id="saveCloudBtn" class="btn btn-save" title="Save all changes to Google Drive">
+        ☁️ Save to Cloud
+      </button>
+      <button type="button" id="printBtn" class="btn btn-primary">
+        🖨️ Save PDF
+      </button>
+      <button type="button" id="resetBtn" class="btn btn-ghost" title="Reset text back to default template">
+        ↺ Reset
+      </button>
+      <button type="button" id="exitEditBtn" class="btn btn-ghost" title="Return to View-Only mode">
+        👁️ View
+      </button>
+    </div>
+  </div>
+
+  <!-- Status Toast Notification -->
+  <div class="status-toast no-print hidden" id="statusToast" role="status" aria-live="polite"></div>
+
+  <!-- PIN Confirmation Modal (Unlock & Save) -->
+  <div class="modal-backdrop no-print hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Unlock Edit Mode</h3>
+      <p id="pinModalDesc">Enter your secret PIN to edit and save your CV.</p>
+      <form id="pinForm">
+        <input
+          type="password"
+          id="pinInput"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Enter PIN"
+          required
+        />
+        <p class="modal-error hidden" id="pinError">Incorrect PIN. Please try again.</p>
+        <div class="modal-actions">
+          <button type="button" id="pinCancelBtn" class="btn btn-ghost-dark">Cancel</button>
+          <button type="submit" id="pinSubmitBtn" class="btn btn-save">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Strict Single-Page A4 Executive CV (210mm x 297mm) -->
+  <main class="cv-wrapper">
+    <div class="cv-scale-box" id="cvScaleBox">
+      <article class="cv-page" id="cvPage">
+
+        <!-- TOP DARK CHARCOAL EXECUTIVE BANNER -->
+        <header class="cv-header">
+          <h1 class="editable" contenteditable="false" data-key="fullName">DIPUN CHAKRABORTY</h1>
+          <p class="headline editable" contenteditable="false" data-key="headline">
+            QUALITY ASSURANCE EXECUTIVE | ISO 15189:2022 &amp; LAB PROCESS AUTOMATION
+          </p>
+          <p class="credentials editable" contenteditable="false" data-key="credentials">
+            DMLT (SMFWB) &bull; ISO 15189:2022 Trained &bull; Lean Six Sigma &bull; CITA Certified
+          </p>
+
+          <div class="header-divider"></div>
+
+          <div class="contact-strip" aria-label="Contact Information">
+            <span class="contact-item" id="phoneContactItem">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+              </svg>
+              <span class="editable" contenteditable="false" data-key="phone">+91 9064840258</span>
+            </span>
+
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <span class="editable" contenteditable="false" data-key="email">dipunc887@gmail.com</span>
+            </span>
+
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>
+              </svg>
+              <span class="editable" contenteditable="false" data-key="location">Kolkata, WB (Open to Relocation)</span>
+            </span>
+
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.9 12a3.1 3.1 0 013.1-3.1h4V7H7a5 5 0 000 10h4v-1.9H7A3.1 3.1 0 013.9 12zm4.1 1h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 010 6.2h-4V17h4a5 5 0 000-10z"/>
+              </svg>
+              <span class="editable" contenteditable="false" data-key="linkedin">linkedin.com/in/dipun-chakraborty</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- MAIN SINGLE-COLUMN BODY -->
+        <div class="cv-body">
+
+          <!-- 1. PROFESSIONAL SUMMARY -->
+          <section class="section">
+            <h2 class="section-title">
+              <span class="title-bar"></span>
+              <span>PROFESSIONAL SUMMARY</span>
+            </h2>
+            <p class="summary-text editable" contenteditable="false" data-key="summary">
+              Results-driven Quality Assurance Executive with 5+ years in clinical diagnostics across Redcliffe Labs, LifeCell, Lupin Diagnostics, and Thyrocare. Combines hands-on automated analyzer mastery and ISO 15189:2022 NABL compliance with Google Sheets and Apps Script automation to build scalable multi-lab quality governance and process control systems.
+            </p>
+          </section>
+
+          <!-- 2. STANDOUT SPOTLIGHT CARD: QA DIGITALIZATION & AUTOMATION IMPACT -->
+          <section class="spotlight-card">
+            <h2 class="spotlight-title editable" contenteditable="false" data-key="spotlightTitle">
+              QA DIGITALIZATION &amp; AUTOMATION IMPACT
+            </h2>
+            <ul class="bullet-list spotlight-list editable" contenteditable="false" data-key="automationBullets">
+              <li><strong>Centralized Digital QMS Hub:</strong> Built a unified Google Sheets QMS portal linking statutory licenses, SOPs, competency logs, 15+ essential verification registers, NC logs, and pre/post-analytical trackers into one audit-ready command center.</li>
+              <li><strong>Zonal Multi-Lab EQAS &amp; Trend Analytics:</strong> Engineered an IMPORTRANGE-powered East Zone EQAS consolidation dashboard for zonal leadership—unifying multi-lab pass/outlier metrics, RCA/CAPA tracking, and linked evidence under dropdown selection, alongside single-page Z-score trend charts.</li>
+              <li><strong>Automated IQC, LJ, CV% &amp; MU Suite:</strong> Designed a formula-driven IQC system covering 50+ parameters with dropdown Levey-Jennings charts (&plusmn;1/2/3 SD remarks), 6-month rolling CV%/MU target updates, and VLOOKUP-validated Retained Sample, Replicate, and New Lot verifications.</li>
+              <li><strong>Proactive Compliance &amp; QI Automation:</strong> Deployed Google Apps Script email reminder engines for EQAS, ILC, instrument PM/calibration, and annual validations—paired with auto-filled printable machine/engineer cards and Pivot-driven Rejection, Re-run, and Critical Alert TAT dashboards.</li>
+            </ul>
+          </section>
+
+          <!-- 3. WORK EXPERIENCE -->
+          <section class="section">
+            <h2 class="section-title">
+              <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M10 4h4a2 2 0 012 2v1h4a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2h4V6a2 2 0 012-2zm0 3h4V6h-4v1z"/>
+                </svg>
+              </span>
+              <span>WORK EXPERIENCE</span>
+            </h2>
+
+            <!-- Role 1: Redcliffe Labs -->
+            <div class="exp-entry">
+              <div class="exp-header">
+                <h3 class="exp-role editable" contenteditable="false" data-key="exp1Title">
+                  Redcliffe Labs (Redcliffe Lifetech Pvt. Ltd.) &mdash; Executive - Quality Assurance | Kolkata
+                </h3>
+                <span class="date-pill editable" contenteditable="false" data-key="exp1Date">Feb 2026 &ndash; Present</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="false" data-key="exp1Bullets">
+                <li>Spearheading clinical QA operations, NABL (ISO 15189:2022) audit readiness, internal audits, and BMW/safety compliance across laboratory departments.</li>
+                <li>Managing daily IQC/EQAS outlier investigations, RCA/CAPA closure tracking, staff competency assessments, and multi-site quality trend monitoring across East Zone laboratories.</li>
+              </ul>
+            </div>
+
+            <!-- Role 2: LifeCell / LifeWell -->
+            <div class="exp-entry">
+              <div class="exp-header">
+                <h3 class="exp-role editable" contenteditable="false" data-key="exp2Title">
+                  LifeCell International Pvt. Ltd. (merged from LifeWell Diagnostics) &mdash; Senior Executive - Genetic Biochemistry (Promoted from Executive) | Kolkata
+                </h3>
+                <span class="date-pill editable" contenteditable="false" data-key="exp2Date">Aug 2023 &ndash; Jan 2026</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="false" data-key="exp2Bullets">
+                <li>Supervised high-throughput Biochemistry and Immunoassay validation, automated analyzer calibration, daily IQC review, and NABL compliance documentation.</li>
+                <li>Managed technical staff duty rosters, reagent consumption tracking, stock indenting, and multi-lab operational support alongside Senior Executive duties.</li>
+              </ul>
+            </div>
+
+            <!-- Role 3: Lupin Diagnostics -->
+            <div class="exp-entry">
+              <div class="exp-header">
+                <h3 class="exp-role editable" contenteditable="false" data-key="exp3Title">
+                  Lupin Diagnostics (Lupin Healthcare Ltd.) &mdash; Lab Technician | Dhanbad
+                </h3>
+                <span class="date-pill editable" contenteditable="false" data-key="exp3Date">Jul 2022 &ndash; Aug 2023</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="false" data-key="exp3Bullets">
+                <li>Operated, calibrated, and maintained Vitros 5600, Vitros 250, and Cobas e411 analyzers; managed routine/STAT testing, daily QC reporting, and LIS workflows.</li>
+              </ul>
+            </div>
+
+            <!-- Role 4: API Holdings (Medlife / Thyrocare) -->
+            <div class="exp-entry">
+              <div class="exp-header">
+                <h3 class="exp-role editable" contenteditable="false" data-key="exp4Title">
+                  API Holdings Pvt. Ltd. (Medlife / Thyrocare) &mdash; Lab Technologist | Kolkata
+                </h3>
+                <span class="date-pill editable" contenteditable="false" data-key="exp4Date">2021 &ndash; Jun 2022</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="false" data-key="exp4Bullets">
+                <li>Executed high-volume clinical diagnostic testing, pre-analytical specimen screening, and automated biochemistry/immunoassay processing under strict TAT targets.</li>
+              </ul>
+            </div>
+
+            <!-- Role 5: Burdwan Scan Centre -->
+            <div class="exp-entry">
+              <div class="exp-header">
+                <h3 class="exp-role editable" contenteditable="false" data-key="exp5Title">
+                  Burdwan Scan Centre Pvt. Ltd. (NABL Accredited) &mdash; Intern (MLT) | Purba Bardhaman
+                </h3>
+                <span class="date-pill editable" contenteditable="false" data-key="exp5Date">2020 &ndash; 2021</span>
+              </div>
+              <ul class="bullet-list editable" contenteditable="false" data-key="exp5Bullets">
+                <li>Completed clinical laboratory internship covering phlebotomy, sample accessioning, automated chemistry workflows, and NABL documentation basics.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 4. BOTTOM TWO-COLUMN GRID: COMPETENCIES & EDUCATION -->
+          <section class="bottom-grid">
+            <div class="grid-col">
+              <h2 class="section-title compact">
+                <span class="title-bar"></span>
+                <span>CORE COMPETENCIES</span>
+              </h2>
+              <ul class="bullet-list compact-list editable" contenteditable="false" data-key="competencies">
+                <li>ISO 15189:2022 &amp; NABL Audit Readiness</li>
+                <li>IQC, EQAS, CV%, MU &amp; Levey-Jennings Analytics</li>
+                <li>RCA / CAPA, Risk Management &amp; Lean Six Sigma</li>
+                <li>Analyzers: Vitros 5600/250, Cobas e411, ERBA EM200/360</li>
+                <li>Google Sheets, Apps Script, Excel Pivot &amp; LIS (CITA)</li>
+              </ul>
+            </div>
+
+            <div class="grid-col">
+              <h2 class="section-title compact">
+                <span class="title-bar"></span>
+                <span>EDUCATION &amp; LANGUAGES</span>
+              </h2>
+              <ul class="bullet-list compact-list editable" contenteditable="false" data-key="education">
+                <li><strong>DMLT</strong> &mdash; State Medical Faculty of West Bengal (2021)</li>
+                <li><strong>Higher Secondary (2018) &amp; Secondary (2016)</strong> &mdash; Jamalpur High School, WBCHSE / WBBSE</li>
+                <li><strong>Certifications:</strong> ISO 15189:2022 Training, Lean Six Sigma, CITA</li>
+                <li><strong>Languages:</strong> Bengali (Native), English (Fluent), Hindi (Spoken &ndash; Fluent)</li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
