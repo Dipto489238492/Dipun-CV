@@ -1,0 +1,633 @@
+/* =========================================
+   1. DESIGN TOKENS & RESET
+   ========================================= */
+:root {
+  --charcoal: #1a2433;
+  --charcoal-light: #243246;
+  --teal: #0e7c7b;
+  --teal-dark: #0a5f5e;
+  --teal-bright: #2dd4bf;
+  --teal-tint: #f0f9f8;
+  --teal-border: #cce8e6;
+  --text-dark: #0f172a;
+  --text-body: #1e293b;
+  --text-muted: #475569;
+  --white: #ffffff;
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --cv-scale: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #d6dde6;
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   2. VIEW BAR & EDITOR TOOLBAR
+   ========================================= */
+.view-bar,
+.editor-toolbar {
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+  width: min(900px, calc(100% - 20px));
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  background: rgba(20, 30, 44, 0.95);
+  backdrop-filter: blur(10px);
+  color: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.view-bar {
+  width: min(794px, calc(100% - 20px));
+}
+
+.view-brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.2px;
+}
+
+.view-actions,
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--teal-dark);
+}
+
+.btn-save {
+  background: #059669;
+  color: var(--white);
+}
+
+.btn-save:hover {
+  background: #047857;
+}
+
+.btn-save.has-unsaved {
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.6);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.btn-subtle-edit {
+  background: transparent;
+  color: rgba(226, 232, 240, 0.5);
+  border-color: rgba(255, 255, 255, 0.12);
+  padding: 7px 9px;
+}
+
+.btn-subtle-edit:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn-ghost-dark {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.btn-ghost-dark:hover {
+  background: #e2e8f0;
+}
+
+/* =========================================
+   3. TOAST & PIN MODAL
+   ========================================= */
+.status-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+  white-space: nowrap;
+}
+
+.status-toast.success {
+  background: #065f46;
+}
+
+.status-toast.error {
+  background: #991b1b;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+}
+
+.modal-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.modal-card p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.modal-card input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 3px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.modal-card input[type="password"]:focus {
+  border-color: var(--teal);
+}
+
+.modal-error {
+  color: #dc2626 !important;
+  font-weight: 600;
+  margin-bottom: 12px !important;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* =========================================
+   4. A4 PAGE CANVAS & MOBILE AUTO-SCALE
+   ========================================= */
+.cv-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 18px 10px 42px;
+  overflow-x: hidden;
+}
+
+.cv-scale-box {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+}
+
+.cv-page {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--white);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(var(--cv-scale));
+  transform-origin: top left;
+}
+
+/* =========================================
+   5. DARK CHARCOAL EXECUTIVE HEADER BANNER
+   ========================================= */
+.cv-header {
+  background: linear-gradient(135deg, #16202e 0%, #1e2d3f 100%);
+  color: var(--white);
+  padding: 7.2mm 12mm 5.8mm;
+  text-align: center;
+  border-bottom: 3.5px solid var(--teal);
+  flex-shrink: 0;
+}
+
+.cv-header h1 {
+  font-size: 23pt;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 2.2mm;
+}
+
+.cv-header .headline {
+  font-size: 9.6pt;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  color: var(--teal-bright);
+  margin-bottom: 1.8mm;
+}
+
+.cv-header .credentials {
+  font-size: 8.3pt;
+  font-weight: 500;
+  letter-spacing: 0.35px;
+  color: #cbd5e1;
+}
+
+.header-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 3.6mm 0 3.2mm;
+}
+
+.contact-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5mm 6mm;
+  font-size: 8.2pt;
+  color: #e2e8f0;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.contact-item svg {
+  width: 12.5px;
+  height: 12.5px;
+  color: var(--teal-bright);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   6. MAIN BODY & SECTION HEADINGS
+   ========================================= */
+.cv-body {
+  flex: 1;
+  padding: 6mm 11.5mm 6.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5mm;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.2pt;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  color: var(--charcoal);
+  margin-bottom: 2.2mm;
+}
+
+.section-title .title-bar {
+  display: inline-block;
+  width: 3.5px;
+  height: 13px;
+  background: var(--teal);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.section-title .title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+}
+
+.section-title .title-icon svg {
+  width: 14.5px;
+  height: 14.5px;
+}
+
+.section-title.compact {
+  font-size: 9.8pt;
+  margin-bottom: 2mm;
+}
+
+.summary-text {
+  font-size: 8.55pt;
+  line-height: 1.44;
+  color: var(--text-body);
+}
+
+/* =========================================
+   7. AUTOMATION IMPACT SPOTLIGHT CARD
+   ========================================= */
+.spotlight-card {
+  background: var(--teal-tint);
+  border: 1px solid var(--teal-border);
+  border-left: 4px solid var(--teal);
+  border-radius: 7px;
+  padding: 3.8mm 5mm 4mm 5.2mm;
+}
+
+.spotlight-title {
+  font-size: 9.6pt;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--teal-dark);
+  margin-bottom: 2.2mm;
+}
+
+/* =========================================
+   8. BULLETS & WORK EXPERIENCE
+   ========================================= */
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.45mm;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 8.35pt;
+  line-height: 1.38;
+  color: var(--text-body);
+}
+
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5.5px;
+  width: 4.2px;
+  height: 4.2px;
+  border-radius: 50%;
+  background: var(--charcoal);
+}
+
+.spotlight-list li::before {
+  background: var(--teal);
+}
+
+.bullet-list li strong {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.exp-entry {
+  margin-bottom: 3.1mm;
+}
+
+.exp-entry:last-child {
+  margin-bottom: 0;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 1.3mm;
+}
+
+.exp-role {
+  flex: 1;
+  min-width: 0;
+  font-size: 8.9pt;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--text-dark);
+}
+
+.date-pill {
+  flex-shrink: 0;
+  display: inline-block;
+  background: var(--teal);
+  color: var(--white);
+  font-size: 7.45pt;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4.5px 9.5px;
+  border-radius: 5px;
+  white-space: nowrap;
+  letter-spacing: 0.15px;
+}
+
+/* =========================================
+   9. BOTTOM TWO-COLUMN GRID
+   ========================================= */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7mm;
+  padding-top: 2.5mm;
+  border-top: 1px solid #e2e8f0;
+  margin-top: auto;
+}
+
+.compact-list {
+  gap: 1.35mm;
+}
+
+.compact-list li {
+  font-size: 8.2pt;
+  line-height: 1.35;
+}
+
+/* =========================================
+   10. LIVE EDITING VISUAL CUES
+   ========================================= */
+body.edit-mode .editable {
+  border-radius: 3px;
+  transition: outline 0.15s ease, background-color 0.15s ease;
+}
+
+body.edit-mode .editable:hover {
+  outline: 1px dashed rgba(14, 124, 123, 0.65);
+  outline-offset: 2px;
+}
+
+body.edit-mode .editable:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  background-color: rgba(14, 124, 123, 0.08);
+}
+
+body.edit-mode .cv-header .editable:hover {
+  outline-color: rgba(45, 212, 191, 0.75);
+}
+
+body.edit-mode .cv-header .editable:focus {
+  outline-color: var(--teal-bright);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Keeps date pills solid teal & readable while editing */
+body.edit-mode .date-pill.editable:hover {
+  outline: 1px dashed var(--teal-dark);
+  outline-offset: 2px;
+}
+
+body.edit-mode .date-pill.editable:focus {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 2px;
+  background-color: var(--teal-dark);
+  color: var(--white);
+}
+
+/* =========================================
+   11. STRICT ONE-PAGE A4 PRINT RULES
+   ========================================= */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: var(--page-w);
+    height: var(--page-h);
+    margin: 0;
+    padding: 0;
+    background: var(--white) !important;
+    overflow: hidden;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .cv-wrapper {
+    padding: 0;
+    margin: 0;
+    display: block;
+    overflow: visible;
+  }
+
+  .cv-scale-box {
+    width: var(--page-w) !important;
+    height: var(--page-h) !important;
+  }
+
+  .cv-page {
+    width: var(--page-w);
+    height: var(--page-h);
+    margin: 0;
+    box-shadow: none;
+    transform: none !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  .editable:not(.date-pill) {
+    outline: none !important;
+    background: transparent !important;
+  }
+
+  .date-pill.editable {
+    outline: none !important;
+    background-color: var(--teal) !important;
+    color: var(--white) !important;
+  }
+}
