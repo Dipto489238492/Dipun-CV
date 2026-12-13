@@ -299,31 +299,31 @@ body {
 .cv-header {
   background: linear-gradient(135deg, #16202e 0%, #1e2d3f 100%);
   color: var(--white);
-  padding: 7.2mm 12mm 5.8mm;
+  padding: 6mm 12mm 5mm;
   text-align: center;
   border-bottom: 3.5px solid var(--teal);
   flex-shrink: 0;
 }
 
 .cv-header h1 {
-  font-size: 23pt;
+  font-size: 22.5pt;
   font-weight: 800;
   letter-spacing: 1.3px;
   line-height: 1.1;
   color: var(--white);
-  margin-bottom: 2.2mm;
-}
-
-.cv-header .headline {
-  font-size: 9.6pt;
-  font-weight: 700;
-  letter-spacing: 0.55px;
-  color: var(--teal-bright);
   margin-bottom: 1.8mm;
 }
 
+.cv-header .headline {
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  color: var(--teal-bright);
+  margin-bottom: 1.5mm;
+}
+
 .cv-header .credentials {
-  font-size: 8.3pt;
+  font-size: 8.2pt;
   font-weight: 500;
   letter-spacing: 0.35px;
   color: #cbd5e1;
@@ -332,7 +332,7 @@ body {
 .header-divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.14);
-  margin: 3.6mm 0 3.2mm;
+  margin: 3mm 0 2.8mm;
 }
 
 .contact-strip {
@@ -340,8 +340,8 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 2.5mm 6mm;
-  font-size: 8.2pt;
+  gap: 2mm 5.5mm;
+  font-size: 8.1pt;
   color: #e2e8f0;
 }
 
@@ -363,10 +363,10 @@ body {
    ========================================= */
 .cv-body {
   flex: 1;
-  padding: 6mm 11.5mm 6.5mm;
+  padding: 5mm 11.5mm 8mm;
   display: flex;
   flex-direction: column;
-  gap: 4.5mm;
+  gap: 3.6mm;
 }
 
 .section {
@@ -378,11 +378,11 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10.2pt;
+  font-size: 10pt;
   font-weight: 800;
   letter-spacing: 0.55px;
   color: var(--charcoal);
-  margin-bottom: 2.2mm;
+  margin-bottom: 1.8mm;
 }
 
 .section-title .title-bar {
@@ -407,13 +407,13 @@ body {
 }
 
 .section-title.compact {
-  font-size: 9.8pt;
-  margin-bottom: 2mm;
+  font-size: 9.6pt;
+  margin-bottom: 1.8mm;
 }
 
 .summary-text {
-  font-size: 8.55pt;
-  line-height: 1.44;
+  font-size: 8.4pt;
+  line-height: 1.4;
   color: var(--text-body);
 }
 
@@ -425,15 +425,15 @@ body {
   border: 1px solid var(--teal-border);
   border-left: 4px solid var(--teal);
   border-radius: 7px;
-  padding: 3.8mm 5mm 4mm 5.2mm;
+  padding: 3.2mm 4.8mm 3.4mm 5mm;
 }
 
 .spotlight-title {
-  font-size: 9.6pt;
+  font-size: 9.4pt;
   font-weight: 800;
   letter-spacing: 0.5px;
   color: var(--teal-dark);
-  margin-bottom: 2.2mm;
+  margin-bottom: 1.8mm;
 }
 
 /* =========================================
@@ -443,14 +443,14 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.45mm;
+  gap: 1.25mm;
 }
 
 .bullet-list li {
   position: relative;
   padding-left: 11px;
-  font-size: 8.35pt;
-  line-height: 1.38;
+  font-size: 8.2pt;
+  line-height: 1.35;
   color: var(--text-body);
 }
 
@@ -458,9 +458,9 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  top: 5.5px;
-  width: 4.2px;
-  height: 4.2px;
+  top: 5.2px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: var(--charcoal);
 }
@@ -475,7 +475,7 @@ body {
 }
 
 .exp-entry {
-  margin-bottom: 3.1mm;
+  margin-bottom: 2.5mm;
 }
 
 .exp-entry:last-child {
@@ -487,15 +487,15 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 1.3mm;
+  margin-bottom: 1.1mm;
 }
 
 .exp-role {
   flex: 1;
   min-width: 0;
-  font-size: 8.9pt;
+  font-size: 8.75pt;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.25;
   color: var(--text-dark);
 }
 
@@ -504,10 +504,10 @@ body {
   display: inline-block;
   background: var(--teal);
   color: var(--white);
-  font-size: 7.45pt;
+  font-size: 7.4pt;
   font-weight: 700;
   line-height: 1;
-  padding: 4.5px 9.5px;
+  padding: 4px 9px;
   border-radius: 5px;
   white-space: nowrap;
   letter-spacing: 0.15px;
@@ -518,20 +518,20 @@ body {
    ========================================= */
 .bottom-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7mm;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 6mm;
   padding-top: 2.5mm;
   border-top: 1px solid #e2e8f0;
-  margin-top: auto;
+  margin-top: 1mm;
 }
 
 .compact-list {
-  gap: 1.35mm;
+  gap: 1.25mm;
 }
 
 .compact-list li {
-  font-size: 8.2pt;
-  line-height: 1.35;
+  font-size: 7.95pt;
+  line-height: 1.34;
 }
 
 /* =========================================
